@@ -5,14 +5,15 @@ export default function TaskByPriority({ task = [] }) {
     useMemo(() => {
         // const prioFiltred = task.priority.toLowerCase();
         const high = task.filter((e) => {
-            e.priority.toLowerCase() ==="high"
+            return e.priority.toLowerCase() === "high"
         }).length
         const medium = task.filter((e) => {
-            e.priority.toLowerCase() ==="medium"
+            return e.priority.toLowerCase() === "medium"
         }).length
         const low = task.filter((e) => {
-            e.priority.toLowerCase() ==="low"
-        }).length
+            return e.priority.toLowerCase() === "low"
+        }).length;
+        return (high, medium, low)
     }, [task])
     const format = "Task By Priority";
     const chartContent = (
