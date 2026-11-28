@@ -14,7 +14,7 @@ export default function Overview() {
       <StaticCards task={task} SetTask={SetTask} />
       <div className='grid grid-cols-2 mt-8 gap-10'>
         <TaskProgress task={task} />
-        <TaskByPriority /> 
+        <TaskByPriority task={task}/> 
       </div>
     </div>
   )
