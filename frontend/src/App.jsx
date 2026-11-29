@@ -9,7 +9,7 @@ import Setting from './pages/Setting'
 export default function App() {
   return (
     // <div className="h-screen py-[30px] px-[20px]  bg-gray-220">
-    <div className="shadow-[0_20px_30px_10px_rgba(0,0,0,0.4)] w-full h-screen grid grid-cols-[16%_84%]">
+    <div className="w-full h-screen grid grid-cols-[16%_84%]">
 
       <div className="bg-[var(--leftSiderBg)]">
         <LeftSider />

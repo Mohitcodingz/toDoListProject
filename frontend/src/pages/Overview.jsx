@@ -4,7 +4,7 @@ import RightSiderNavbar from '../components/RightSiderNavbar'
 import StaticCards from '../components/shared/StaticCard'
 import data from '../data/tasks.json'
 import useLocalStorage from '../hooks/useLocalStorage'
-
+import RecentTask from '../components/overview/RecentTask'
 export default function Overview() {
   const [task, SetTask] = useLocalStorage("taskflow_tasks", data.task)
 
@@ -15,6 +15,7 @@ export default function Overview() {
       <div className='grid grid-cols-2 mt-8 gap-10'>
         <TaskProgress task={task} />
         <TaskByPriority task={task}/> 
+        <RecentTask task={task} />
       </div>
     </div>
   )

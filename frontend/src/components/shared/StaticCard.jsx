@@ -70,7 +70,7 @@ export default function StaticCard({ task = [] }) {
     return (
         <div className="grid grid-cols-4 gap-5 mt-2">
             {stats.map((item) => (
-                <div key={item.label} style={{ backgroundColor: item.bg }} className='w-[300px] h-[110px] grid grid-cols-[30%_70%] p-5 items-center justify-center rounded-[15px] mt-12 '>
+                <div key={item.label} style={{ backgroundColor: item.bg }} className='w-full min-w-0 h-[110px] grid grid-cols-[30%_70%] p-5 items-center justify-center rounded-[15px] mt-12 '>
                     <div className=' text-blue-600 flex items-center justify-center'><span className='text-[33px]'>
                         {item.icons}</span></div>
                     <div className='flex flex-col ml-10 items-start justify-center'>
