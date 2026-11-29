@@ -16,15 +16,15 @@ export default function TaskByPriority({ task = [] }) {
         }).length;
         return { high, medium, low }
     }, [task])
-    const charData = [{ name: "high", value: priorityCounts.high },
-    { name: "medium", value: priorityCounts.medium },
-    { name: "low", value: priorityCounts.low }]
+    const charData = [{ name: "high", value: priorityCounts.high, fill: "#FF6B6B" },
+    { name: "medium", value: priorityCounts.medium, fill: "#FFD93D" },
+    { name: "low", value: priorityCounts.low, fill: "#4ECDC4" }]
     const format = "Task By Priority";
     const chartContent = (
         <div className="w-full h-full">
             <ResponsiveContainer width="100%" height={250}>
                 <PieChart>
-                    <Pie data={charData} dataKey="value" nameKey="name" outerRadius={80} />
+                    <Pie data={charData} dataKey="value" nameKey="name" outerRadius={80} fill="fill" />
                 </PieChart>
             </ResponsiveContainer>
             {/* <p>high:{priorityCounts.high}</p>
