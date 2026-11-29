@@ -24,10 +24,10 @@ export default function TaskByPriority({ task = [] }) {
         <div className="w-full h-full">
             <ResponsiveContainer width="100%" height={250}>
                 <BarChart data={charData}>
-                    <XAxis datakey="name" />
-                    <YAxis domain={[0, Math.max(charData.map((d) => d.value)) + 5]} />
-                    <Tooltip />
-                    <Bar dataKey="value" label="value" />
+                    <XAxis dataKey="name" />
+                    <YAxis domain={[0, Math.max(...charData.map((d) => d.value)) + 2]} />
+                    <Tooltip cursor={false} />
+                    <Bar dataKey="value"/>
                 </BarChart>
             </ResponsiveContainer>
             {/* <p>high:{priorityCounts.high}</p>
