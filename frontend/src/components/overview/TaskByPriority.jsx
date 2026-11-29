@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import CommonBox from '../shared/commonBox'
-import { PieChart, Pie, ResponsiveContainer } from 'recharts'
+import { BarChart, Bar, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 export default function TaskByPriority({ task = [] }) {
     const priorityCounts = useMemo(() => {
@@ -23,9 +23,12 @@ export default function TaskByPriority({ task = [] }) {
     const chartContent = (
         <div className="w-full h-full">
             <ResponsiveContainer width="100%" height={250}>
-                <PieChart>
-                    <Pie data={charData} dataKey="value" nameKey="name" outerRadius={80} fill="fill" />
-                </PieChart>
+                <BarChart data={charData}>
+                    <XAxis datakey="name" />
+                    <YAxis domain={[0, Math.max(charData.map((d) => d.value)) + 5]} />
+                    <Tooltip />
+                    <Bar dataKey="value" label="value" />
+                </BarChart>
             </ResponsiveContainer>
             {/* <p>high:{priorityCounts.high}</p>
             <p>medium:{priorityCounts.medium}</p>
