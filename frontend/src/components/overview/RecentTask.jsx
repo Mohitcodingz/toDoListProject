@@ -1,5 +1,5 @@
-import CommonBox from '../shared/commonBox'
-
+import CommonBox from '../shared/CommonBox'
+import { FaArrowRightLong } from "react-icons/fa6";
 const statusLabels = {
     completed: 'Completed',
     inprogress: 'In Progress',
@@ -17,7 +17,7 @@ export default function RecentTask({ task = [] }) {
                                 <p className='truncate font-medium text-gray-800'>{item.title}</p>
                                 {item.dueDate && (
                                     <p className='mt-1 text-sm text-gray-500'>Due {item.dueDate}</p>
-                                )}
+                                )}  
                             </div>
                             <span className='shrink-0 rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-600'>
                                 {statusLabels[item.status] ?? item.status}
@@ -40,6 +40,7 @@ export default function RecentTask({ task = [] }) {
                 width="100%"
                 height="100%"
                 customComponent={taskContent}
+            symbol={<FaArrowRightLong />}
             />
         </div>
     )

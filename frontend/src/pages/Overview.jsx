@@ -5,6 +5,7 @@ import StaticCards from '../components/shared/StaticCard'
 import data from '../data/tasks.json'
 import useLocalStorage from '../hooks/useLocalStorage'
 import RecentTask from '../components/overview/RecentTask'
+import Deadlines from '../components/overview/Deadlines'
 export default function Overview() {
   const [task, SetTask] = useLocalStorage("taskflow_tasks", data.task)
 
@@ -16,6 +17,7 @@ export default function Overview() {
         <TaskProgress task={task} />
         <TaskByPriority task={task}/> 
         <RecentTask task={task} />
+        <Deadlines task={task}/>
       </div>
     </div>
   )
