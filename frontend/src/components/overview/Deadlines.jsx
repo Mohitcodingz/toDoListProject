@@ -1,4 +1,4 @@
-import CommonBox from '../shared/CommonBox'
+import CommonBox from "../shared/commonBox"
 
 const maxDaysAhead = 3
 const millisecondsPerDay = 24 * 60 * 60 * 1000
@@ -14,7 +14,6 @@ function parseDueDate(value) {
     if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
         return null
     }
-
     return date
 }
 

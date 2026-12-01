@@ -1,4 +1,4 @@
-import CommonBox from '../shared/CommonBox'
+import CommonBox from "../shared/commonBox";
 import { FaArrowRightLong } from "react-icons/fa6";
 const statusLabels = {
     completed: 'Completed',

@@ -52,7 +52,7 @@ export default function StaticCard({ task = [] }) {
         {
             icons: <FaCheckCircle className='te`xt-green-500' />,
             value: completed,
-            label: "completed",
+            label: "Completed",
             bg: "#F0FDF5"
         }, {
             icons: <FaRegClock className='text-orange-500' />,
@@ -62,7 +62,7 @@ export default function StaticCard({ task = [] }) {
         }, {
             icons: <IoWarningOutline className='text-red-500' />,
             value: overDue,
-            label: "OverDue",
+            label: "Overdue",
             bg: "#FEF4F4"
         }
     ]

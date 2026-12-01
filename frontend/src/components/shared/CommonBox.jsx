@@ -1,4 +1,4 @@
-export default function CommonBox({ Heading, Link, linkTo, customComponent, width, height,symbol }) {
+export default function CommonBox({ Heading, Link, linkTo, customComponent, width, height, symbol }) {
     const size = { width: "97%", height: "98%" };
     return (
         <div
@@ -11,7 +11,7 @@ export default function CommonBox({ Heading, Link, linkTo, customComponent, widt
             <div className='w-full h-full p-2 flex items-center justify-between'>
                 <h1 className='font-bold text-base text-[20px]'>{Heading}</h1>
                 <div className='text-blue-500 flex flex-rows items-center justify-center gap-3'>
-                    <a  href={linkTo}>{Link} </a>
+                    <a href={linkTo}>{Link} </a>
                     {symbol}
                 </div>
             </div>
