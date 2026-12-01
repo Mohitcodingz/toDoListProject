@@ -1,4 +1,4 @@
-import CommonBox from "../shared/commonBox"
+import CommonBox from "../shared/CommonBox"
 
 const maxDaysAhead = 3
 const millisecondsPerDay = 24 * 60 * 60 * 1000
