@@ -1,4 +1,4 @@
-import CommonBox from "../shared/CommonBox";
+import CommonBoxLayout from "../shared/CommonBoxLayout";
 import { FaArrowRightLong } from "react-icons/fa6";
 const statusLabels = {
     completed: 'Completed',
@@ -33,7 +33,7 @@ export default function RecentTask({ task = [] }) {
 
     return (
         <div className='w-full h-80'>
-            <CommonBox
+            <CommonBoxLayout
                 Heading="Recent Tasks"
                 Link="View All"
                 linkTo="/MyTasks"

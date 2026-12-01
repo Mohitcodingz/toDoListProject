@@ -1,4 +1,4 @@
-export default function CommonBox({ Heading, Link, linkTo, customComponent, width, height, symbol }) {
+export default function CommonBoxLayout({ Heading, Link, linkTo, customComponent, width, height, symbol }) {
     const size = { width: "97%", height: "98%" };
     return (
         <div

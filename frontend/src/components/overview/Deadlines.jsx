@@ -1,5 +1,5 @@
-import CommonBox from "../shared/CommonBox"
-
+// import CommonBox from "../shared/CommonBox"
+import CommonBoxLayout from "../shared/CommonBoxLayout"
 const maxDaysAhead = 3
 const millisecondsPerDay = 24 * 60 * 60 * 1000
 
@@ -70,7 +70,7 @@ export default function Deadlines({ task = [] }) {
 
     return (
         <div className='w-full h-80'>
-            <CommonBox
+            <CommonBoxLayout
                 Heading='Upcoming Deadlines'
                 Link='View All'
                 linkTo='/MyTasks'

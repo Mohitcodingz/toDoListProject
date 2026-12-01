@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import CommonBox from '../shared/CommonBox'
+import CommonBoxLayout from '../shared/CommonBoxLayout'
 import { BarChart, Bar, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 export default function TaskByPriority({ task = [] }) {
@@ -37,7 +37,7 @@ export default function TaskByPriority({ task = [] }) {
     )
     return (
         <div>
-            <CommonBox Heading={format} customComponent={chartContent} />
+            <CommonBoxLayout Heading={format} customComponent={chartContent} />
         </div>
     )
 }
