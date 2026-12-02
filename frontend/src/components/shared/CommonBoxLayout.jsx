@@ -10,7 +10,7 @@ export default function CommonBoxLayout({ Heading, Link, linkTo, customComponent
         >
             <div className='w-full h-full p-2 flex items-center justify-between'>
                 <h1 className='font-bold text-base text-[20px]'>{Heading}</h1>
-                <div className='text-blue-500 flex flex-rows items-center justify-center gap-3'>
+                <div className='text-blue-500 flex flex-row items-center justify-center gap-3'>
                     <a href={linkTo}>{Link} </a>
                     {symbol}
                 </div>

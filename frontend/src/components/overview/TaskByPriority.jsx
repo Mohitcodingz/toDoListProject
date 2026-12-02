@@ -27,7 +27,7 @@ export default function TaskByPriority({ task = [] }) {
                     <XAxis dataKey="name" />
                     <YAxis domain={[0, Math.max(...charData.map((d) => d.value)) + 2]} />
                     <Tooltip cursor={false} />
-                    <Bar dataKey="value"/>
+                    <Bar dataKey="value" />
                 </BarChart>
             </ResponsiveContainer>
             {/* <p>high:{priorityCounts.high}</p>

@@ -10,7 +10,7 @@ export default function Overview() {
   const [task, SetTask] = useLocalStorage("taskflow_tasks", data.task)
 
   return (
-    <div>
+    <div >
       <RightSiderNavbar />
       <StaticCards task={task} SetTask={SetTask} />
       <div className='grid grid-cols-2 mt-8 gap-10'>
@@ -22,3 +22,4 @@ export default function Overview() {
     </div>
   )
 }
+  
