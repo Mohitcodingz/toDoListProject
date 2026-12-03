@@ -13,7 +13,7 @@
             "title": "10AM gta 6 clipping automation",
             "description": "deep research and create a chain of automation",
             "status": "inprogress",
-            "priority": "high", 
+            "priority": "high",
             "dueDate": "2026-11-27"
         },
         {
@@ -25,22 +25,28 @@
             "dueDate": "2026-11-26"
         },
         {
-               "id": 4,
+            "id": 4,
             "title": "Create New InstaChannel ",
             "description": "create new insta and youtube channel for creating fun reels",
             "status": "overDue",
             "priority": "medium",
             "dueDate": "2026-12-02"
         },
-        
         {
-               "id": 5,
+            "id": 5,
             "title": "New Typescript project Tutorial  ",
             "description": "create new Youtube video long form for a project of the new typescript project tutorial.",
             "status": "overDue",
             "priority": "low",
             "dueDate": "2026-12-05"
-        
+        },
+        {
+            "id": 6,
+            "title": "Drawing your sketch",
+            "description": "make a drawing of the yourself",
+            "status": "overDue",
+            "priority": "veryhigh",
+            "dueDate": "2026-12-04"
         }
     ]
 }
