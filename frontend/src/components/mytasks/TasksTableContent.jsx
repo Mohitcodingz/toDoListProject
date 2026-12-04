@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { FiEdit2, FiTrash2 } from 'react-icons/fi'
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
-export default function TasksTableContent({ task = [], SetTask }) {
+export default function TasksTableContent({ task = [], SetTasks }) {
   const [currentpage, SetCurrentPage] = useState(1)
   const pageLimit = 5;
   const startIndex = (currentpage - 1) * pageLimit;
@@ -12,10 +12,10 @@ export default function TasksTableContent({ task = [], SetTask }) {
     index + 1
   )
   const goback = () => {
-    SetCurrentPage((prev) => Math.max(prev - 1, 1) )
+    SetCurrentPage((prev) => Math.max(prev - 1, 1))
   }
   const goNext = () => {
-    SetCurrentPage((next) => 
+    SetCurrentPage((next) =>
       Math.min(next + 1, totalPage)
     )
   }
@@ -78,7 +78,7 @@ export default function TasksTableContent({ task = [], SetTask }) {
             totalPageArray.map((page) => {
               return (
                 <div key={page} className='btnEffect flex items-center justify-center'>
-                  <button className='flex items-center justify-center p-4    cursor-pointer' onClick={() => { SetCurrentPage(page) }}>{page}</button>
+                  <button className='flex items-center justify-center p-4 cursor-pointer' onClick={() => { SetCurrentPage(page) }}>{page}</button>
                 </div>
               )
             }
