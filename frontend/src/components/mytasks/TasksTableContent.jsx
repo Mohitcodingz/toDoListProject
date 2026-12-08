@@ -22,8 +22,7 @@ export default function TasksTableContent({ task = [], SetTasks }) {
 
   return (
     <div>
-      <div className='border border-gray-200 rounded-[5px] py-5 px-5 w-full h-auto mt-8 flex flex-row 
-            items-center justify-between'>
+      <div className='border border-gray-200 rounded-[5px] py-5 px-5 w-full h-auto mt-8 flex flex-row items-center justify-between'>
         <div className='font-bold flex flex-row gap-8'>
           <input
             className='w-[25px] h-[25px]'
