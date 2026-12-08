@@ -14,7 +14,7 @@ export default function MyTasks() {
         <AddButton label="Add Task" />
       </div>
       <TasksTable />
-      <TasksTableContent task={task} setTasks={SetTask} />
+      <TasksTableContent task={task} SetTasks={SetTask} />
     </div>
   )
 }
