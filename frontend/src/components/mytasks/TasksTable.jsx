@@ -5,13 +5,13 @@ import { FiChevronDown } from "react-icons/fi";
 import AddButton from '../shared/AddButton';
 
 export default function TasksTable() {
-    const Add = (newItem) => {
-        SetTask((prev) => [newItem, ...prev])
-    }
+    // const Add = (newItem) => {
+    //     SetTask((prev) => [newItem, ...prev])
+    // }    
     return (
         <div>
             <div className='flex justify-end mt-8'>
-                <AddButton label="Add Task" onClick={Add()} />
+                <AddButton label="Add Task" />
             </div>
             <div className="mt-5 flex flex-row gap-4 items-center justify-between w-full">
 
