@@ -1,6 +1,10 @@
 import React from 'react'
 
-export default function TaskForm() {
+export default function TaskForm({ given }) {
+    const turnOff = () => {
+        given(false)
+    }
+
     return (
         <div>
             <form action="">
@@ -19,6 +23,9 @@ export default function TaskForm() {
                     <option value="">completed</option>
                 </select>
                 <input type="date" placeholder='Enter Date' />
+                <button onClick={turnOff}>
+                    Submit
+                </button>
             </form>
         </div>
     )

@@ -5,6 +5,7 @@ import TasksTable from '../components/mytasks/TasksTable'
 import TasksTableContent from '../components/mytasks/TasksTableContent'
 import useLocalStorage from '../hooks/useLocalStorage'
 import data from '../data/tasks.json'
+import TaskForm from '../components/shared/TaskForm'
 
 export default function MyTasks() {
   const [switchBtn, SetSwitchBtn] = useState(false);
@@ -17,6 +18,7 @@ export default function MyTasks() {
       <RightSiderNavbar />
       <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
       <TasksTableContent task={task} SetTasks={SetTask} />
+      <TaskForm given={SetSwitchBtn}/>
     </div>
   )
 }
