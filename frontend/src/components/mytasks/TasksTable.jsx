@@ -4,22 +4,18 @@ import { CgCalendarDates } from "react-icons/cg";
 import { FiChevronDown } from "react-icons/fi";
 import AddButton from '../shared/AddButton';
 
-export default function TasksTable() {
-    // const Add = (newItem) => {
-    //     SetTask((prev) => [newItem, ...prev])
-    // }    
+export default function TasksTable({onAddTaskClient}) {
+    
     return (
         <div>
             <div className='flex justify-end mt-8'>
-                <AddButton label="Add Task" />
+                <AddButton label="Add Task" Action={onAddTaskClient}/>
             </div>
             <div className="mt-5 flex flex-row gap-4 items-center justify-between w-full">
-
                 {/* 1. SearchBar expands to fill remaining space */}
                 <div className="flex-1">
                     <SearchBar propsWidth="150%" />
                 </div>
-
                 {/* 2. Dropdown Group */}
                 <div className="flex flex-row gap-4 shrink-0">
                     {/* All Status */}
