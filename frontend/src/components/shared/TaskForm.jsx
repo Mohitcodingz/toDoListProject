@@ -7,36 +7,66 @@ export default function TaskForm({ given }) {
     }
     return (
         <div className='absolute inset-0 rounded-xl z-50 flex items-center justify-center '>
-            <div className='w-[40%] h-[80%] rounded-xl bg-white border shadow-xl'>
+            <div className='w-[40%] h-auto rounded-xl bg-white border border-gray-200 shadow-2xl overflow-hidden'>
 
-                <form action="" className='w-full h-full px-10 py-5 flex flex-col '>
-                    <div className='flex flex-row justify-between mb-10'>
-                        <h1 className='text-[30px]'>Add New Task</h1>
-                        <button className='cursor-pointer'>
-                            <span><GiTireIronCross className='text-red-500' /></span>
+                <form action="" className='w-full h-full px-10 py-6 flex flex-col'>
+                    <div className='flex flex-row items-center justify-between mb-6 pb-3 border-b border-gray-100'>
+                        <h1 className='text-[30px] font-bold text-gray-900'>Add New Task</h1>
+                        <button className='cursor-pointer p-2 rounded-lg hover:bg-red-50 transition-colors' onClick={turnOff}>
+                            <span><GiTireIronCross className='text-red-500 hover:text-red-600' /></span>
                         </button>
                     </div>
-                    <label htmlFor="">Task Title</label>
-                    <input type="text" placeholder='Enter Title' />
-                    <label htmlFor="">Description</label>
-                    <input type="text" placeholder='Enter desc 100 char limit' maxLength={100} />
-                    <label htmlFor="">Priority</label>
-                    <select name="" id="">
+
+                    <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Task Title</label>
+                    <input
+                        type="text"
+                        placeholder='Enter Title'
+                        className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none placeholder:text-gray-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
+                    />
+
+                    <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Description</label>
+                    <input
+                        type="text"
+                        placeholder='Enter desc 100 char limit'
+                        maxLength={100}
+                        className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none placeholder:text-gray-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
+                    />
+
+                    <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Priority</label>
+                    <select
+                        name=""
+                        id=""
+                        className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
+                    >
                         <option value="">Select Priority</option>
                         <option value="">High</option>
                         <option value="">Medium</option>
                         <option value="">Low</option>
                         <option value="">Select Priority</option>
                     </select>
-                    <label htmlFor="">Status</label>
-                    <select name="" id="">
+
+                    <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Status</label>
+                    <select
+                        name=""
+                        id=""
+                        className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
+                    >
                         <option value="">InProgress</option>
                         <option value="">OverDue</option>
                         <option value="">completed</option>
                     </select>
-                    <label htmlFor="">Due Date</label>
-                    <input type="date" placeholder='Enter Date' />
-                    <button onClick={turnOff}>
+
+                    <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Due Date</label>
+                    <input
+                        type="date"
+                        placeholder='Enter Date'
+                        className='w-full px-3.5 py-2.5 mb-6 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
+                    />
+
+                    <button
+                        onClick={turnOff}
+                        className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all'
+                    >
                         Create Task
                     </button>
                 </form>
