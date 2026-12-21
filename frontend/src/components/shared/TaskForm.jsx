@@ -12,7 +12,7 @@ export default function TaskForm({ given }) {
                 <form action="" className='w-full h-full px-10 py-6 flex flex-col'>
                     <div className='flex flex-row items-center justify-between mb-6 pb-3 border-b border-gray-100'>
                         <h1 className='text-[30px] font-bold text-gray-900'>Add New Task</h1>
-                        <button className='cursor-pointer p-2 rounded-lg hover:bg-red-50 transition-colors' onClick={turnOff}>
+                        <button type='button' className='cursor-pointer p-2 rounded-lg hover:bg-red-50 transition-colors' onClick={turnOff}>
                             <span><GiTireIronCross className='text-red-500 hover:text-red-600' /></span>
                         </button>
                     </div>
