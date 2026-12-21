@@ -16,9 +16,12 @@ export default function MyTasks() {
   return (
     <div>
       <RightSiderNavbar />
+      <main className='relative '>
+
       <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
       <TasksTableContent task={task} SetTasks={SetTask} />
       {switchBtn === true && <TaskForm given={SetSwitchBtn} />}
+      </main>
     </div>
   )
 }
