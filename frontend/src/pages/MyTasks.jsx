@@ -13,9 +13,10 @@ export default function MyTasks() {
   const handleOpenForm = () => {
     SetSwitchBtn(true);
   }
-  const createNewTask = (task) =>{
-SetTask(task)
-    }
+  const createNewTask = (newTask) =>{
+    // SetTask({id:task.length+ 1});
+    SetTask([...task,newTask])
+  }
   return (
     <div>
       <RightSiderNavbar />
