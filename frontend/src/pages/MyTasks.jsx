@@ -14,18 +14,20 @@ export default function MyTasks() {
     SetSwitchBtn(true);
   }
   const createNewTask = (newTask) => {
-    // SetTask({id:task.length+ 1});
-    // SetTask(prev=>[...task,newTask])
-    SetTask((prev) => ([...prev, newTask({id:task.length+1})]))
+    const newTaskWithId = {
+      ...newTask,
+      id: Date.now(),
+    }
+    SetTask((prev) => [...prev, newTaskWithId])
   }
-  return (
-    <div>
-      <RightSiderNavbar />
-      <main className='relative'>
-        <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
-        <TasksTableContent task={task} SetTasks={SetTask} />
-        {switchBtn === true && <TaskForm given={SetSwitchBtn} createNewTask={createNewTask} />}
-      </main>
-    </div>
-  )
-}
+    return (
+      <div>
+        <RightSiderNavbar />
+        <main className='relative'>
+          <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
+          <TasksTableContent task={task} SetTasks={SetTask} />
+          {switchBtn === true && <TaskForm given={SetSwitchBtn} createNewTask={createNewTask} />}
+        </main>
+      </div>
+    )
+  }
