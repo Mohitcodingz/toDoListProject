@@ -7,7 +7,8 @@ export default function TaskForm({ given , createNewTask }) {
     }
     const handleSubmit = (e) => {
         e.preventDefault();
-        createNewTask(formvalues)
+        createNewTask(formvalues);
+        turnOff();
     }
     const [formvalues, Setformvalues] = useState({
         title: '',
@@ -83,7 +84,7 @@ export default function TaskForm({ given , createNewTask }) {
                         onChange={(e) => { Setformvalues((prev) => ({ ...prev, dueDate: e.target.value })) }}
                     />
                     <button
-                        className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all' type='submit' onClick={turnOff}>Create Task</button>
+                        className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all' type='submit' >Create Task</button>
                 </form>
             </div>
         </div>
