@@ -13,13 +13,16 @@ export default function MyTasks() {
   const handleOpenForm = () => {
     SetSwitchBtn(true);
   }
+  const createNewTask = (task) =>{
+SetTask(task)
+    }
   return (
     <div>
       <RightSiderNavbar />
       <main className='relative'>
         <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
         <TasksTableContent task={task} SetTasks={SetTask} />
-        {switchBtn === true && <TaskForm given={SetSwitchBtn} />}
+        {switchBtn === true && <TaskForm given={SetSwitchBtn} createNewTask={createNewTask} />}
       </main>
     </div>
   )

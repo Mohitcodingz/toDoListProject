@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
 import { GiTireIronCross } from "react-icons/gi";
 
-export default function TaskForm({ given }) {
+export default function TaskForm({ given , createNewTask }) {
     const turnOff = () => {
         given(false)
     }
     const handleSubmit = (e) => {
-        e.preventDefault()
+        e.preventDefault();
+        createNewTask(formvalues)
     }
     const [formvalues, Setformvalues] = useState({
         title: '',
