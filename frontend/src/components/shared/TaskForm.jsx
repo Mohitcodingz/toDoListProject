@@ -61,10 +61,10 @@ export default function TaskForm({ given }) {
                         <option value="low">Low</option>
                     </select>
 
-                    <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Status</label>
+                    <label className='text-sm font-medium text-gray-700 mb-1.5'>Status</label>
                     <select
-                        name=""
-                        id=""
+                        value={formvalues.priority}
+                        onClick={Setformvalues(this.value)}
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     >
                         <option value="inprogress">InProgress</option>
@@ -84,4 +84,4 @@ export default function TaskForm({ given }) {
             </div>
         </div>
     )
-}
+} 0
