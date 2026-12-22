@@ -16,7 +16,7 @@ export default function MyTasks() {
   const createNewTask = (newTask) => {
     // SetTask({id:task.length+ 1});
     // SetTask(prev=>[...task,newTask])
-    SetTask((prev) => ([...prev, newTask]))
+    SetTask((prev) => ([...prev, newTask({id:task.length+1})]))
   }
   return (
     <div>
