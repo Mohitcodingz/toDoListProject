@@ -9,6 +9,13 @@ export default function TaskForm({ given }) {
         e.preventDefault()
     }
     const [formvalues, Setformvalues] = useState({})
+    formvalues = {
+        "title": '',
+        "description": '',
+        "priority": '',
+        "status": '',
+        "dueDate": ''
+    }
 
     // title,descrition , priority,status , dueDate
     return (
@@ -25,7 +32,7 @@ export default function TaskForm({ given }) {
                     <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Task Title</label>
                     <input
                         type="text"
-                        onKeyDown={(e) => {Setformvalues(e)}} 
+                        onKeyDown={(e) => { Setformvalues(e.target.value).title }}
                         placeholder='Enter Title'
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none placeholder:text-gray-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     />
