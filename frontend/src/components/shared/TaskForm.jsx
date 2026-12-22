@@ -66,10 +66,7 @@ export default function TaskForm({ given }) {
                     />
 
                     <button
-                        className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all' type='submit'
-                    >
-                        Create Task
-                    </button>
+                        className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all' type='submit'>Create Task</button>
                 </form>
             </div>
         </div>
