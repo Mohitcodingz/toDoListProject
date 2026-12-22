@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { GiTireIronCross } from "react-icons/gi";
 
 export default function TaskForm({ given }) {
@@ -8,6 +8,9 @@ export default function TaskForm({ given }) {
     const handleSubmit = (e) => {
         e.preventDefault()
     }
+    const [formvalues, Setformvalues] = useState({})
+
+    // title,descrition , priority,status , dueDate
     return (
         <div className='absolute inset-0 rounded-xl z-50 flex items-center justify-center '>
             <div className='w-[40%] h-auto rounded-xl bg-white border border-gray-200 shadow-2xl overflow-hidden'>
@@ -19,10 +22,10 @@ export default function TaskForm({ given }) {
                             <span><GiTireIronCross className='text-red-500 hover:text-red-600' /></span>
                         </button>
                     </div>
-
                     <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Task Title</label>
                     <input
                         type="text"
+                        onKeyDown={(e) => {Setformvalues(e)}} 
                         placeholder='Enter Title'
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none placeholder:text-gray-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     />
@@ -53,7 +56,7 @@ export default function TaskForm({ given }) {
                         id=""
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     >
-                        <option value="inProgress">InProgress</option>
+                        <option value="inprogress">InProgress</option>
                         <option value="overDue">OverDue</option>
                         <option value="completed">completed</option>
                     </select>
@@ -64,7 +67,6 @@ export default function TaskForm({ given }) {
                         placeholder='Enter Date'
                         className='w-full px-3.5 py-2.5 mb-6 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     />
-
                     <button
                         className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all' type='submit'>Create Task</button>
                 </form>
