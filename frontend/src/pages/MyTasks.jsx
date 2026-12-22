@@ -13,9 +13,10 @@ export default function MyTasks() {
   const handleOpenForm = () => {
     SetSwitchBtn(true);
   }
-  const createNewTask = (newTask) =>{
+  const createNewTask = (newTask) => {
     // SetTask({id:task.length+ 1});
-    SetTask([...task,newTask])
+    // SetTask(prev=>[...task,newTask])
+    SetTask((prev) => ([...prev, newTask]))
   }
   return (
     <div>

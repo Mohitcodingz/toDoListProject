@@ -10,7 +10,6 @@ export default function TaskForm({ given , createNewTask }) {
         createNewTask(formvalues)
     }
     const [formvalues, Setformvalues] = useState({
-        id:'',
         title: '',
         description: '',
         priority: '',
@@ -69,7 +68,7 @@ export default function TaskForm({ given , createNewTask }) {
                         onChange={(e) => { Setformvalues((prev) => ({ ...prev, status: e.target.value })) }}
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     >
-                        <option value="inprogress">Select Status</option>
+                        <option value="">Select Status</option>
                         <option value="inprogress">InProgress</option>
                         <option value="overDue">OverDue</option>
                         <option value="completed">completed</option>
@@ -84,7 +83,7 @@ export default function TaskForm({ given , createNewTask }) {
                         onChange={(e) => { Setformvalues((prev) => ({ ...prev, dueDate: e.target.value })) }}
                     />
                     <button
-                        className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all' type='submit'>Create Task</button>
+                        className='w-full mt-auto py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold rounded-lg shadow-sm cursor-pointer transition-all' type='submit' onClick={turnOff}>Create Task</button>
                 </form>
             </div>
         </div>
