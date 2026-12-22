@@ -67,6 +67,7 @@ export default function TaskForm({ given }) {
                         onChange={(e) => { Setformvalues((prev) => ({ ...prev, status: e.target.value })) }}
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     >
+                        <option value="inprogress">Select Status</option>
                         <option value="inprogress">InProgress</option>
                         <option value="overDue">OverDue</option>
                         <option value="completed">completed</option>
