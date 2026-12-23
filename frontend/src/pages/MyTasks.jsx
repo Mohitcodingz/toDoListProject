@@ -21,7 +21,9 @@ export default function MyTasks() {
     SetTask((prev) => [...prev, newTaskWithId])
   }
   const DeleteTask =(taskId)=>{
-        
+    return task.filter((e)=>{
+      return e.id !== taskId.id
+    })
   }
     return (
       <div>

@@ -19,8 +19,8 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
       Math.min(next + 1, totalPage)
     )
   }
-  const hanldeDelete = (e) => { 
-    DeleteFx(e);
+  const hanldeDelete = (id) => { 
+    DeleteFx(id);
   }
 
   return (
@@ -43,6 +43,7 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
       <div>
         {
           TaskPageWise.map((item) => {
+           
             return (
               <div key={item.id} className='grid grid-cols-[44px_2fr_1.20fr_1.2fr_1.2fr_90px] pl-[22px] py-[20px] '>
                 <input type="checkbox" className='w-6 h-6' />
@@ -60,7 +61,7 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
                   <button className='text-blue-700 cursor-pointer'>
                     <FiEdit2 size={16} />
                   </button>
-                  <button className='text-red-800 cursor-pointer' onClick={hanldeDelete}>
+                  <button className='text-red-800 cursor-pointer' onClick={()=> hanldeDelete(item.id)}>
                     <FiTrash2 size={16} />
                   </button>
                 </div>
