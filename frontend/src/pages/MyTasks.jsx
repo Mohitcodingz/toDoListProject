@@ -20,19 +20,21 @@ export default function MyTasks() {
     }
     SetTask((prev) => [...prev, newTaskWithId])
   }
-  const DeleteTask =(taskId)=>{
-    return task.filter((e)=>{
-      return e.id !== taskId.id
+  const DeleteTask = (taskId) => {
+    SetTask((prev) => {
+      return prev.filter((e) => {
+        return e.id !== taskId
+      })
     })
   }
-    return (
-      <div>
-        <RightSiderNavbar />
-        <main className='relative'>
-          <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
-          <TasksTableContent task={task} SetTasks={SetTask} DeleteFx={DeleteTask}/>
-          {switchBtn === true && <TaskForm given={SetSwitchBtn} createNewTask={createNewTask} />}
-        </main>
-      </div>
-    )
-  }
+  return (
+    <div>
+      <RightSiderNavbar />
+      <main className='relative'>
+        <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
+        <TasksTableContent task={task} SetTasks={SetTask} DeleteFx={DeleteTask} />
+        {switchBtn === true && <TaskForm given={SetSwitchBtn} createNewTask={createNewTask} />}
+      </main>
+    </div>
+  )
+}
