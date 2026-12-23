@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { GiTireIronCross } from "react-icons/gi";
 
-export default function TaskForm({ given , createNewTask }) {
+export default function TaskForm({ given, createNewTask }) {
     const turnOff = () => {
         given(false)
     }
