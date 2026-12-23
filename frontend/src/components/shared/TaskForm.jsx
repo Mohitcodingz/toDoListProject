@@ -6,6 +6,10 @@ export default function TaskForm({ given, createNewTask }) {
         given(false)
     }
     const handleSubmit = (e) => {
+        if (e.title.trim() || e.description || e.priority || e.status || e.dueDate == '') {
+            return
+        }
+
         e.preventDefault();
         createNewTask(formvalues);
         turnOff();
