@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { FiEdit2, FiTrash2 } from 'react-icons/fi'
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
-export default function TasksTableContent({ task = [], SetTasks }) {
+export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
   const [currentpage, SetCurrentPage] = useState(1)
   const pageLimit = 5;
   const startIndex = (currentpage - 1) * pageLimit;
@@ -18,6 +18,10 @@ export default function TasksTableContent({ task = [], SetTasks }) {
     SetCurrentPage((next) =>
       Math.min(next + 1, totalPage)
     )
+  }
+  const hanldeDelete = (e) => {
+    e.preventdefault();
+    DeleteFx();
   }
 
   return (
@@ -57,7 +61,7 @@ export default function TasksTableContent({ task = [], SetTasks }) {
                   <button className='text-blue-700 cursor-pointer'>
                     <FiEdit2 size={16} />
                   </button>
-                  <button className='text-red-800 cursor-pointer'>
+                  <button className='text-red-800 cursor-pointer' onClick={hanldeDelete}>
                     <FiTrash2 size={16} />
                   </button>
                 </div>

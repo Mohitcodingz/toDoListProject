@@ -20,12 +20,15 @@ export default function MyTasks() {
     }
     SetTask((prev) => [...prev, newTaskWithId])
   }
+  const DeleteTask =(taskId)=>{
+        
+  }
     return (
       <div>
         <RightSiderNavbar />
         <main className='relative'>
           <TasksTable task={task} SetTasks={SetTask} onAddTaskClient={handleOpenForm} />
-          <TasksTableContent task={task} SetTasks={SetTask} />
+          <TasksTableContent task={task} SetTasks={SetTask} DeleteFx={DeleteTask}/>
           {switchBtn === true && <TaskForm given={SetSwitchBtn} createNewTask={createNewTask} />}
         </main>
       </div>

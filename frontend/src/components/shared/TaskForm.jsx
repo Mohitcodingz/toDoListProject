@@ -6,11 +6,12 @@ export default function TaskForm({ given, createNewTask }) {
         given(false)
     }
     const handleSubmit = (e) => {
-        if (e.title.trim() || e.description || e.priority || e.status || e.dueDate == '') {
-            return
+        e.preventDefault();
+        if (!formvalues.title.trim() ) {
+            alert("Task title is required");
+            return;
         }
 
-        e.preventDefault();
         createNewTask(formvalues);
         turnOff();
     }
@@ -36,6 +37,7 @@ export default function TaskForm({ given, createNewTask }) {
                     </div>
                     <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Task Title</label>
                     <input
+                        required
                         type="text"
                         value={formvalues.title}
                         onChange={(e) => { Setformvalues((prev) => ({ ...prev, title: e.target.value })) }}
@@ -44,7 +46,7 @@ export default function TaskForm({ given, createNewTask }) {
                     />
 
                     <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Description</label>
-                    <input
+                    <input required
                         type="text"
                         placeholder='Enter desc 100 char limit'
                         maxLength={100}
@@ -56,7 +58,7 @@ export default function TaskForm({ given, createNewTask }) {
                     />
 
                     <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Priority</label>
-                    <select
+                    <select required
                         value={formvalues.priority}
                         onChange={(e) => { Setformvalues((prev) => ({ ...prev, priority: e.target.value })) }}
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
@@ -69,6 +71,7 @@ export default function TaskForm({ given, createNewTask }) {
 
                     <label className='text-sm font-medium text-gray-700 mb-1.5'>Status</label>
                     <select
+                        required
                         value={formvalues.status}
                         onChange={(e) => { Setformvalues((prev) => ({ ...prev, status: e.target.value })) }}
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
@@ -81,6 +84,7 @@ export default function TaskForm({ given, createNewTask }) {
 
                     <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Due Date</label>
                     <input
+                        required
                         type="date"
                         placeholder='Enter Date'
                         className='w-full px-3.5 py-2.5 mb-6 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
