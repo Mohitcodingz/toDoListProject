@@ -19,9 +19,8 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
       Math.min(next + 1, totalPage)
     )
   }
-  const hanldeDelete = (e) => {
-    e.preventdefault();
-    DeleteFx();
+  const hanldeDelete = (e) => { 
+    DeleteFx(e);
   }
 
   return (

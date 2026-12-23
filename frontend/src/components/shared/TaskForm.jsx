@@ -46,7 +46,7 @@ export default function TaskForm({ given, createNewTask }) {
                     />
 
                     <label htmlFor="" className='text-sm font-medium text-gray-700 mb-1.5'>Description</label>
-                    <input required
+                    <input 
                         type="text"
                         placeholder='Enter desc 100 char limit'
                         maxLength={100}
