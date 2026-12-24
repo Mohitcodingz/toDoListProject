@@ -107,11 +107,11 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
               <div>
                 {
                   editid === item.id ? (<select
-                    value={edittask.priority}
+                    value={edittask.Priority}
                     onChange={(e) => {
                       Setedittask((prev) => ({
                         ...prev,
-                        priority: e.target.value
+                        Priority: e.target.value
                       }))
                     }}
                   >
@@ -119,7 +119,7 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
                     <option value="Medium">Medium</option>
                     <option value="High">High</option>
                   </select>) :
-                    item.priority
+                    item.Priority
                 }
               </div>
 
@@ -135,9 +135,9 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
                       }))
                     }}
                   >
-                    <option value="inprogress">Inprogress</option>
-                    <option value="overdue">Over Due</option>
-                    <option value="completed">Completed</option>
+                    <option value="Inprogress">Inprogress</option>
+                    <option value="Overdue">Over Due</option>
+                    <option value="Completed">Completed</option>
                   </select>) :
                     item.status
                 }
