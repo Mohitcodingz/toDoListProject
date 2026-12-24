@@ -1,6 +1,10 @@
+
 import React, { useState } from 'react'
 import { FiEdit2, FiTrash2 } from 'react-icons/fi'
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
+import { BsCheckCircle } from "react-icons/bs";
+import { FcCancel } from "react-icons/fc";
+
 export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
   const [currentpage, SetCurrentPage] = useState(1)
   const pageLimit = 5;
@@ -8,88 +12,178 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
   const EndIndex = pageLimit + startIndex;
   const TaskPageWise = task.slice(startIndex, EndIndex);
   const totalPage = Math.ceil(task.length / pageLimit);
+
+  const [editid, Seteditid] = useState(null);
+  const [edittask, Setedittask] = useState({});
+
   const totalPageArray = Array.from({ length: totalPage }, (_, index) =>
     index + 1
   )
+
   const goback = () => {
     SetCurrentPage((prev) => Math.max(prev - 1, 1))
   }
+
   const goNext = () => {
-    SetCurrentPage((next) =>
-      Math.min(next + 1, totalPage)
-    )
+    SetCurrentPage((next) => Math.min(next + 1, totalPage))
   }
+
+  // Save edited task using .map()
+  const handleSave = (id) => {
+    SetTasks((prev) =>
+      prev.map((item) =>
+        item.id === id ? edittask : item
+      )
+    )
+    Seteditid(null);
+    Setedittask({});
+  }
+
+  // Delete task using filter()
   const hanldeDelete = (id) => {
     DeleteFx(id);
   }
 
-  return (
-    <div>
-      <div className='border border-gray-200 rounded-[5px] py-5 px-5 w-full h-auto mt-8 flex flex-row items-center justify-between'>
-        <div className='font-bold flex flex-row gap-8'>
-          <input
-            className='w-[25px] h-[25px]'
-            type="checkbox"
-          />
-          <h1 className='ml-[-10px]'>Task</h1>
-        </div>
-        <div className='font-bold flex flex-row items-center justify-center gap-50'>
-          <h1>Priority</h1>
-          <h1>Status</h1>
-          <h1>Due Date</h1>
-          <h1>Actions</h1>
-        </div>
-      </div>
-      <div>
-        {
-          TaskPageWise.map((item) => {
+  const handleEdit = (id) => {
+    Seteditid(id);
+    const selectedTask = task.find((e) => e.id === id);
+    Setedittask(selectedTask);
+  }
 
+  const cancelEdit = () => {
+    Seteditid(null);
+    Setedittask({});
+  }
+
+  return (
+    <div className="w-full mt-5">
+
+      {/* Table Header */}
+      <div className="grid grid-cols-[44px_minmax(0,2fr)_1.2fr_1.2fr_1.2fr_90px] items-center border border-gray-200 rounded-[5px] px-[22px] py-5 font-bold">
+        <input
+          className="w-6 h-6"
+          type="checkbox"
+        />
+        <h1>Task</h1>
+        <h1>Priority</h1>
+        <h1>Status</h1>
+        <h1>Due Date</h1>
+        <h1 className="text-center">Actions</h1>
+      </div>
+
+      {/* Task Rows */}
+      <div>
+        {TaskPageWise.map((item) => {
+          return (
+            <div
+              key={item.id}
+              className="grid grid-cols-[44px_minmax(0,2fr)_1.2fr_1.2fr_1.2fr_90px] items-center px-[22px] py-5 border-b border-gray-100"
+            >
+              <input
+                type="checkbox"
+                className="w-6 h-6"
+              />
+
+              {/* Task Title */}
+              <div className="min-w-0">
+                {editid === item.id ? (
+                  <input
+                    className=" border border-gray-300 rounded w-[80%]"
+                    value={edittask.title}
+                    onChange={(e) => {
+                      Setedittask((prev) => ({
+                        ...prev,
+                        title: e.target.value
+                      }))
+                    }}
+                  />
+                ) : (
+                  <span className="block truncate">
+                    {item.title}
+                  </span>
+                )}
+              </div>
+
+              {/* Priority */}
+              <div>{item.priority}</div>
+
+              {/* Status */}
+              <div>{item.status}</div>
+
+              {/* Due Date */}
+              <div>{item.dueDate}</div>
+
+              {/* Actions */}
+              <div className="flex items-center justify-center gap-3">
+                <button
+                  className="text-blue-700 cursor-pointer"
+                  onClick={() =>
+                    editid === item.id
+                      ? handleSave(item.id)
+                      : handleEdit(item.id)
+                  }
+                >
+                  {editid === item.id
+                    ? <BsCheckCircle size={16} />
+                    : <FiEdit2 size={16} />
+                  }
+                </button>
+
+                <button
+                  className="text-red-800 cursor-pointer"
+                  onClick={() =>
+                    editid === item.id
+                      ? cancelEdit()
+                      : hanldeDelete(item.id)
+                  }
+                >
+                  {editid === item.id
+                    ? <FcCancel />
+                    : <FiTrash2 size={16} />
+                  }
+                </button>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex flex-row justify-between items-center mt-8 px-5">
+        <p>
+          Showing {TaskPageWise.length === 0 ? 0 : startIndex + 1}-
+          {Math.min(EndIndex, task.length)} of {task.length} Tasks
+        </p>
+
+        <div className="flex flex-row gap-5 items-center justify-center">
+          <FaArrowLeft
+            className="btnEffect cursor-pointer p-2"
+            onClick={goback}
+          />
+
+          {totalPageArray.map((page) => {
             return (
-              <div key={item.id} className='grid grid-cols-[44px_2fr_1.20fr_1.2fr_1.2fr_90px] pl-[22px] py-[20px] '>
-                <input type="checkbox" className='w-6 h-6' />
-                <div>{item.title}</div>
-                <div>
-                  {item.priority}
-                </div>
-                <div>
-                  {item.status}
-                </div>
-                <div>
-                  {item.dueDate}
-                </div>
-                <div className='pl-5 flex flex-row gap-[10px]'>
-                  <button className='text-blue-700 cursor-pointer'>
-                    <FiEdit2 size={16} />
-                  </button>
-                  <button className='text-red-800 cursor-pointer' onClick={() => hanldeDelete(item.id)}>
-                    <FiTrash2 size={16} />
-                  </button>
-                </div>
+              <div
+                key={page}
+                className="btnEffect flex items-center justify-center"
+              >
+                <button
+                  className="flex items-center justify-center p-4 cursor-pointer"
+                  onClick={() => SetCurrentPage(page)}
+                >
+                  {page}
+                </button>
               </div>
             )
-          })
-        }
-      </div>
-      <div className='flex flex-row justify-between mt-8 px-5'>
-        <p>
-          Showing {TaskPageWise.length === 0 ? 0 : startIndex + 1}-{Math.min(EndIndex, task.length)} of {task.length} Tasks
-        </p>
-        <div className='flex flex-row gap-5 items-center justify-center'>
+          })}
 
-          <FaArrowLeft className='btnEffect cursor-pointer p-2' onClick={goback} />
-          {
-            totalPageArray.map((page) => {
-              return (
-                <div key={page} className='btnEffect flex items-center justify-center'>
-                  <button className='flex items-center justify-center p-4 cursor-pointer' onClick={() => { SetCurrentPage(page) }}>{page}</button>
-                </div>
-              )
-            }
-            )
-          }
-          <FaArrowRight className='btnEffect cursor-pointer p-2' onClick={goNext} />
+          <FaArrowRight
+            className="btnEffect cursor-pointer p-2"
+            onClick={goNext}
+          />
         </div>
       </div>
+
     </div>
   )
 }

@@ -8,11 +8,15 @@ import data from '../data/tasks.json'
 import TaskForm from '../components/shared/TaskForm'
 
 export default function MyTasks() {
+
   const [switchBtn, SetSwitchBtn] = useState(false);
+
   const [task, SetTask] = useLocalStorage("taskflow_tasks", data.task);
+
   const handleOpenForm = () => {
     SetSwitchBtn(true);
   }
+
   const createNewTask = (newTask) => {
     const newTaskWithId = {
       ...newTask,
@@ -20,6 +24,7 @@ export default function MyTasks() {
     }
     SetTask((prev) => [...prev, newTaskWithId])
   }
+
   const DeleteTask = (taskId) => {
     SetTask((prev) => {
       return prev.filter((e) => {
@@ -27,6 +32,7 @@ export default function MyTasks() {
       })
     })
   }
+
   return (
     <div>
       <RightSiderNavbar />
