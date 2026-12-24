@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react'
 import { FiEdit2, FiTrash2 } from 'react-icons/fi'
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
@@ -105,13 +104,55 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
               </div>
 
               {/* Priority */}
-              <div>{item.priority}</div>
+              <div>
+                {
+                  editid === item.id ? (<select
+                    value={edittask.priority}
+                    onChange={(e) => {
+                      Setedittask((prev) => ({
+                        ...prev,
+                        priority: e.target.value
+                      }))
+                    }}
+                  >
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                  </select>) :
+                    item.priority
+                }
+              </div>
 
               {/* Status */}
-              <div>{item.status}</div>
+              <div>
+                {
+                  editid === item.id ? (<select
+                    value={edittask.status}
+                    onChange={(e) => {
+                      Setedittask((prev) => ({
+                        ...prev,
+                        status: e.target.value
+                      }))
+                    }}
+                  >
+                    <option value="inprogress">Inprogress</option>
+                    <option value="overdue">Over Due</option>
+                    <option value="completed">Completed</option>
+                  </select>) :
+                    item.status
+                }
+              </div>
 
               {/* Due Date */}
-              <div>{item.dueDate}</div>
+              <div>{
+                editid === item.id ? (<input type="date" value={edittask.dueDate} onChange={(e) => {
+                  Setedittask((prev) => ({
+                    ...prev, dueDate: e.target.value
+
+                  }))
+                }} />) :
+                  (item.dueDate)
+              }</div>
 
               {/* Actions */}
               <div className="flex items-center justify-center gap-3">
@@ -183,7 +224,6 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
           />
         </div>
       </div>
-
     </div>
   )
 }
