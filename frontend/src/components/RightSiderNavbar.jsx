@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { useLocation } from 'react-router-dom';
 import data from '../data/data.json' 

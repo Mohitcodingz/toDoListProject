@@ -1,15 +1,14 @@
-import React from 'react'
 import SearchBar from '../shared/SearchBar'
 import { CgCalendarDates } from "react-icons/cg";
 import { FiChevronDown } from "react-icons/fi";
 import AddButton from '../shared/AddButton';
 
-export default function TasksTable({onAddTaskClient}) {
-    
+export default function TasksTable({ onAddTaskClient }) {
+
     return (
         <div>
             <div className='flex justify-end mt-8'>
-                <AddButton label="Add Task" Action={onAddTaskClient}/>
+                <AddButton label="Add Task" Action={onAddTaskClient} />
             </div>
             <div className="mt-5 flex flex-row gap-4 items-center justify-between w-full">
                 {/* 1. SearchBar expands to fill remaining space */}
@@ -26,9 +25,9 @@ export default function TasksTable({onAddTaskClient}) {
                             id="AllStatus"
                         >
                             <option value="AllStatus">All Status</option>
-                            <option value="ToDo">To Do</option>
-                            <option value="InProgress">In Progress</option>
-                            <option value="Completed">Completed</option>
+                            <option value="todo">To Do</option>
+                            <option value="inprogress">In Progress</option>
+                            <option value="completed">Completed</option>
                         </select>
                         <FiChevronDown className="absolute right-3 text-gray-500 pointer-events-none" />
                     </div>
@@ -62,7 +61,7 @@ export default function TasksTable({onAddTaskClient}) {
                         </select>
                         <FiChevronDown className="absolute right-3 text-gray-500 pointer-events-none" />
                     </div>
-
+        
                 </div>
 
             </div>

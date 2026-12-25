@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from "react";
 import { GiTireIronCross } from "react-icons/gi";
 
 export default function TaskForm({ given, createNewTask }) {
@@ -64,9 +64,9 @@ export default function TaskForm({ given, createNewTask }) {
                         className='w-full px-3.5 py-2.5 mb-4 text-sm text-gray-800 bg-gray-50 border border-gray-300 rounded-lg outline-none cursor-pointer focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all'
                     >
                         <option value="">Select Priority</option>
-                        <option value="high">High</option>
-                        <option value="medium">Medium</option>
-                        <option value="low">Low</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
                     </select>
 
                     <label className='text-sm font-medium text-gray-700 mb-1.5'>Status</label>

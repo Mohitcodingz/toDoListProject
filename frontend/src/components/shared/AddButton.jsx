@@ -1,4 +1,3 @@
-import React from 'react'
 import { IoMdAdd } from "react-icons/io";
 
 export default function AddButton({ label, bgcolor, Action }) {

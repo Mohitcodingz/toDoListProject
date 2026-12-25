@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 import { IoHomeOutline, IoFolderOutline } from "react-icons/io5"
 import { FaRegSquareCheck } from "react-icons/fa6"
