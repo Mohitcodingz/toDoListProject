@@ -21,6 +21,9 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
   const [edittask, Setedittask] = useState({});
   // edit tasks ends here
 
+  // select task usestate
+  const [selectedTasks, SetselectedTasks] = useState([]);
+
   const totalPageArray = Array.from({ length: totalPage }, (_, index) =>
     index + 1
   )
@@ -61,26 +64,47 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
 
   // function of checkbox to mark as completed.
 
-  const checkboxComp = (id, isChecked) => {
+  // const checkboxComp = (id, isChecked) => {
+  //   SetTasks((prev) =>
+  //     prev.map((f) => {
+  //       if (f.id !== id) return f;
+
+  //       if (isChecked) {
+  //         return {
+  //           ...f,
+  //           previousStatus: f.status || "inprogress",
+  //           status: "completed"
+  //         };
+  //       }
+
+  //       return {
+  //         ...f,
+  //         status: f.previousStatus || "inprogress",
+  //         previousStatus: null
+  //       };
+  //     })
+  //   );
+  // };
+
+  const handleCheckbox = (id, isChecked) => {
+    SetselectedTasks((prev) => {
+      if (isChecked) {
+        return prev.includes(id) ? prev : [...prev, id];
+      }
+
+      return prev.filter((taskId) => taskId !== id);
+    });
+  };
+  const handleDone = () => {
     SetTasks((prev) =>
-      prev.map((f) => {
-        if (f.id !== id) return f;
-
-        if (isChecked) {
-          return {
-            ...f,
-            previousStatus: f.status || "inprogress",
-            status: "completed"
-          };
-        }
-
-        return {
-          ...f,
-          status: f.previousStatus || "inprogress",
-          previousStatus: null
-        };
-      })
+      prev.map((item) =>
+        selectedTasks.includes(item.id)
+          ? { ...item, status: "completed" }
+          : item
+      )
     );
+
+    SetselectedTasks([]);
   };
   return (
     <div className="w-full mt-5">
@@ -105,13 +129,18 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
               key={item.id}
               className="grid grid-cols-[44px_minmax(0,2fr)_1.2fr_1.2fr_1.2fr_90px] items-center px-[22px] py-5 border-b border-gray-100"
             >
-              <input
+              {/* <input
                 type="checkbox"
                 className="w-6 h-6"
                 checked={item.status === "completed"}
                 onChange={(e) => { checkboxComp(item.id, e.target.checked) }}
+              /> */}
+              <input
+                type="checkbox"
+                className="w-6 h-6"
+                checked={selectedTasks.includes(item.id)}
+                onChange={(e) => handleCheckbox(item.id, e.target.checked)}
               />
-
               {/* Task Title */}
               <div className="min-w-0">
                 {editid === item.id ? (
@@ -219,6 +248,7 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
           )
         })}
       </div>
+      {/* Bulk Action Button */}
 
       {/* Pagination */}
       <div className="flex flex-row justify-between items-center mt-8 px-5">
@@ -254,6 +284,20 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
             onClick={goNext}
           />
         </div>
+      </div>
+      <div className="flex justify-end items-center mb-4 mt-10">
+        {selectedTasks.length > 0 && (
+          <button
+            onClick={handleDone}
+            className="flex items-center gap-2 px-5 py-2.5 
+      bg-green-600 hover:bg-green-700 text-white 
+      font-semibold rounded-lg shadow-sm transition-all 
+      duration-200 active:scale-95 cursor-pointer"
+          >
+            <BsCheckCircle size={18} />
+            Mark as Done ({selectedTasks.length})
+          </button>
+        )}
       </div>
     </div>
   )
