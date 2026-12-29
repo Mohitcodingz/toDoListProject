@@ -61,7 +61,7 @@ export default function TasksTable({ onAddTaskClient }) {
                         </select>
                         <FiChevronDown className="absolute right-3 text-gray-500 pointer-events-none" />
                     </div>
-        
+
                 </div>
 
             </div>

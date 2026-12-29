@@ -5,6 +5,8 @@ import { BsCheckCircle } from "react-icons/bs";
 import { FcCancel } from "react-icons/fc";
 
 export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
+
+  // pagination starts here
   const [currentpage, SetCurrentPage] = useState(1)
   const pageLimit = 5;
   const startIndex = (currentpage - 1) * pageLimit;
@@ -12,8 +14,12 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
   const TaskPageWise = task.slice(startIndex, EndIndex);
   const totalPage = Math.ceil(task.length / pageLimit);
 
+  // pagination ends here
+
+  // edit tasks starts here
   const [editid, Seteditid] = useState(null);
   const [edittask, Setedittask] = useState({});
+  // edit tasks ends here
 
   const totalPageArray = Array.from({ length: totalPage }, (_, index) =>
     index + 1
@@ -27,7 +33,7 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
     SetCurrentPage((next) => Math.min(next + 1, totalPage))
   }
 
-  // Save edited task using .map()
+  // Functions for editing
   const handleSave = (id) => {
     SetTasks((prev) =>
       prev.map((item) =>
@@ -38,7 +44,6 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
     Setedittask({});
   }
 
-  // Delete task using filter()
   const hanldeDelete = (id) => {
     DeleteFx(id);
   }
@@ -54,9 +59,31 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
     Setedittask({});
   }
 
+  // function of checkbox to mark as completed.
+
+  const checkboxComp = (id, isChecked) => {
+    SetTasks((prev) =>
+      prev.map((f) => {
+        if (f.id !== id) return f;
+
+        if (isChecked) {
+          return {
+            ...f,
+            previousStatus: f.status || "inprogress",
+            status: "completed"
+          };
+        }
+
+        return {
+          ...f,
+          status: f.previousStatus || "inprogress",
+          previousStatus: null
+        };
+      })
+    );
+  };
   return (
     <div className="w-full mt-5">
-
       {/* Table Header */}
       <div className="grid grid-cols-[44px_minmax(0,2fr)_1.2fr_1.2fr_1.2fr_90px] items-center border border-gray-200 rounded-[5px] px-[22px] py-5 font-bold">
         <input
@@ -81,6 +108,8 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
               <input
                 type="checkbox"
                 className="w-6 h-6"
+                checked={item.status === "completed"}
+                onChange={(e) => { checkboxComp(item.id, e.target.checked) }}
               />
 
               {/* Task Title */}
@@ -107,11 +136,11 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
               <div>
                 {
                   editid === item.id ? (<select
-                    value={edittask.Priority}
+                    value={edittask.priority}
                     onChange={(e) => {
                       Setedittask((prev) => ({
                         ...prev,
-                        Priority: e.target.value
+                        priority: e.target.value
                       }))
                     }}
                   >
@@ -119,7 +148,9 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
                     <option value="Medium">Medium</option>
                     <option value="High">High</option>
                   </select>) :
-                    item.Priority
+                    <span>
+                      {item.priority}
+                    </span>
                 }
               </div>
 
@@ -135,9 +166,9 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
                       }))
                     }}
                   >
-                    <option value="Inprogress">Inprogress</option>
-                    <option value="Overdue">Over Due</option>
-                    <option value="Completed">Completed</option>
+                    <option value="inprogress">Inprogress</option>
+                    <option value="overdue">Over Due</option>
+                    <option value="completed">Completed</option>
                   </select>) :
                     item.status
                 }
