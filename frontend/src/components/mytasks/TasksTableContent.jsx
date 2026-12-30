@@ -7,19 +7,17 @@ import { FcCancel } from "react-icons/fc";
 export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
 
   // pagination starts here
-  const [currentpage, SetCurrentPage] = useState(1)
+  const [currentpage, SetCurrentPage] = useState(1);
   const pageLimit = 5;
   const startIndex = (currentpage - 1) * pageLimit;
   const EndIndex = pageLimit + startIndex;
   const TaskPageWise = task.slice(startIndex, EndIndex);
   const totalPage = Math.ceil(task.length / pageLimit);
 
-  // pagination ends here
-
   // edit tasks starts here
   const [editid, Seteditid] = useState(null);
   const [edittask, Setedittask] = useState({});
-  // edit tasks ends here
+  const [] = useState();
 
   // select task usestate
   const [selectedTasks, SetselectedTasks] = useState([]);
@@ -62,36 +60,14 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
     Setedittask({});
   }
 
-  // function of checkbox to mark as completed.
+  // function of checkbox to mark as completed for all.
 
-  // const checkboxComp = (id, isChecked) => {
-  //   SetTasks((prev) =>
-  //     prev.map((f) => {
-  //       if (f.id !== id) return f;
-
-  //       if (isChecked) {
-  //         return {
-  //           ...f,
-  //           previousStatus: f.status || "inprogress",
-  //           status: "completed"
-  //         };
-  //       }
-
-  //       return {
-  //         ...f,
-  //         status: f.previousStatus || "inprogress",
-  //         previousStatus: null
-  //       };
-  //     })
-  //   );
-  // };
 
   const handleCheckbox = (id, isChecked) => {
     SetselectedTasks((prev) => {
       if (isChecked) {
         return prev.includes(id) ? prev : [...prev, id];
       }
-
       return prev.filter((taskId) => taskId !== id);
     });
   };
@@ -106,6 +82,10 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
 
     SetselectedTasks([]);
   };
+  const handleSelectAll = () => {
+
+  }
+
   return (
     <div className="w-full mt-5">
       {/* Table Header */}
@@ -113,6 +93,7 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
         <input
           className="w-6 h-6"
           type="checkbox"
+          onChange={() => { SelectFx }}
         />
         <h1>Task</h1>
         <h1>Priority</h1>
@@ -129,12 +110,6 @@ export default function TasksTableContent({ task = [], SetTasks, DeleteFx }) {
               key={item.id}
               className="grid grid-cols-[44px_minmax(0,2fr)_1.2fr_1.2fr_1.2fr_90px] items-center px-[22px] py-5 border-b border-gray-100"
             >
-              {/* <input
-                type="checkbox"
-                className="w-6 h-6"
-                checked={item.status === "completed"}
-                onChange={(e) => { checkboxComp(item.id, e.target.checked) }}
-              /> */}
               <input
                 type="checkbox"
                 className="w-6 h-6"
